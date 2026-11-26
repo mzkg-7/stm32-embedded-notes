@@ -39,4 +39,12 @@
 
 ## 当前进度
 
-- 2026-11-26：仓库建立，开始 51 破冰
+### 2026-11-26（环境搭建）
+
+- [x] GitHub 账号 `mzkg-7` 注册
+- [x] Git 2.56.1 安装完成（装在 `D:\Git\Git`，非默认路径）
+- [x] 仓库建立，首次推送成功（`8f4b6e9`）
+- [x] Keil C51 + STC-ISP —— 待确认
+- [ ] 全局 git config：`user.name` / `user.email` / `init.defaultBranch` / `http.version`
+- [ ] 51 板四个破冰实验：点灯 → 串口 → 定时器中断 → 外部中断
+- [ ] STM32 开发板下单（F103C8T6 ×2 + ST-Link + 模块）
