@@ -1,0 +1,29 @@
+# Keil MDK 生成物
+Objects/
+Listings/
+*.uvguix.*
+*.uvoptx
+*.uvprojx.bak
+*.scvd
+*.dep
+*.crf
+*.o
+*.d
+*.axf
+*.htm
+*.lnp
+*.map
+*.lst
+
+# 编译输出
+*.hex
+*.bin
+*.elf
+
+# CubeMX 备份
+*.mxproject.bak
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
