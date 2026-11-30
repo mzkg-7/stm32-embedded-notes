@@ -35,11 +35,25 @@
 
 ---
 
+## #002 Keil 下载报 No ULINK2/ME Device found
+
+- **现象**：点下载弹出 `ULINK2/ME - Cortex-M Error: No ULINK2/ME Device found`；Settings 里 `SW Device: No target connected`，`Selected` 显示 0 MHz，IDCODE 为空
+- **环境**：STM32F103C8T6 最小系统板 / ST-Link V2 / Keil MDK 5.25
+- **排查过程**：
+  1. 先看调试器本身：Settings 里 `Unit: ST-LINK/V2`、Serial、FW 版本都正常 → 说明调试器没坏
+  2. 再看是不是板子没电：确认电源指示灯
+  3. 最后查 SWD 四根线（3.3V / GND / SWDIO / SWCLK）
+- **根因**：两个问题叠加。① Keil 的 `Use:` 下拉默认选了 `ULINK2/ME`；② 改成 ST-Link Debugger 后仍连不上，因为 SWD 接线接错（ST-Link 排座丝印与开发板 SWD 接口线序不一致）
+- **修复**：`Options for Target → Debug → Use: ST-Link Debugger`；对照两端丝印重新接线，`Settings` 中读到 IDCODE，下载成功
+- **耗时**：约 1 小时
+- **学到**：调试器报错要分层排查——先分「调试器是否被识别」，再分「目标芯片是否连上」；接线前必须看丝印，GND 先接、VCC 后接、全程断电操作
+
+---
 ## 待补充（动手时按顺序填）
 
-- [ ] #002 串口收到的数据被拆成两半（粘包/半包）
-- [ ] #003 按键按一次 LED 翻转好几次（抖动）
-- [ ] #004 LED 接了 PC8 但 F103 没有 PC8，编译过、灯不亮
-- [ ] #005 I2C 读 SHT20 一直返回 0xFF（无应答）
-- [ ] #006 FreeRTOS 里两个任务抢 I2C，偶发死机
-- [ ] #007 程序跑飞，进 HardFault，不知道停在哪
+- [ ] #003 串口收到的数据被拆成两半（粘包/半包）
+- [ ] #004 按键按一次 LED 翻转好几次（抖动）
+- [ ] #005 LED 接了 PC8 但 F103 没有 PC8，编译过、灯不亮
+- [ ] #006 I2C 读 SHT20 一直返回 0xFF（无应答）
+- [ ] #007 FreeRTOS 里两个任务抢 I2C，偶发死机
+- [ ] #008 程序跑飞，进 HardFault，不知道停在哪
